@@ -1,0 +1,405 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap');
+
+:root,
+html[data-theme='light'] {
+  --sc-paper: #fffdf9;
+  --sc-surface: #ffffff;
+  --sc-sidebar: #f7f1e8;
+  --sc-subtle: #f2e8dc;
+  --sc-ink: #221712;
+  --sc-muted: #6c594d;
+  --sc-line: #e4d8c8;
+  --sc-line-strong: #cbbba6;
+  --sc-accent: #d8571d;
+  --sc-accent-hover: #bc4612;
+  --sc-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --sc-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --font-body: var(--sc-sans);
+  --font-serif: var(--sc-serif);
+
+  /* Payload native theme tokens — keeps all compound inputs, selects, date pickers & editors pixel-aligned */
+  --theme-bg: var(--sc-paper);
+  --theme-text: var(--sc-ink);
+  --theme-border-color: var(--sc-line);
+  --theme-input-bg: var(--sc-surface);
+
+  --theme-elevation-0: var(--sc-paper);
+  --theme-elevation-50: #faf5ee;
+  --theme-elevation-100: var(--sc-sidebar);
+  --theme-elevation-150: #e9dfd1;
+  --theme-elevation-200: var(--sc-line);
+  --theme-elevation-250: #d6c8b6;
+  --theme-elevation-300: var(--sc-line-strong);
+  --theme-elevation-400: #b29e89;
+  --theme-elevation-500: #877262;
+  --theme-elevation-600: var(--sc-muted);
+  --theme-elevation-700: #4c3b31;
+  --theme-elevation-800: #33251e;
+  --theme-elevation-900: var(--sc-ink);
+  --theme-elevation-1000: #140c08;
+}
+
+html[data-theme='dark'] {
+  --sc-paper: #16100d;
+  --sc-surface: #1e1612;
+  --sc-sidebar: #1b130f;
+  --sc-subtle: #271c16;
+  --sc-ink: #f5ece0;
+  --sc-muted: #b8a491;
+  --sc-line: #34261e;
+  --sc-line-strong: #4f3b2e;
+  --sc-accent: #e46b32;
+  --sc-accent-hover: #cf5922;
+
+  --theme-bg: var(--sc-paper);
+  --theme-text: var(--sc-ink);
+  --theme-border-color: var(--sc-line);
+  --theme-input-bg: var(--sc-surface);
+  --theme-elevation-0: var(--sc-paper);
+  --theme-elevation-50: var(--sc-sidebar);
+  --theme-elevation-100: var(--sc-surface);
+  --theme-elevation-150: var(--sc-subtle);
+  --theme-elevation-200: var(--sc-line);
+  --theme-elevation-300: var(--sc-line-strong);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* Editorial typography for headings */
+.template-default h1,
+.template-default h2,
+.dashboard__label,
+.doc-header__title,
+.collection-list__header h1 {
+  font-family: var(--sc-serif) !important;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+
+/* Sidebar navigation — modern pill hover & active states, zero underlines */
+.nav {
+  background: var(--sc-sidebar) !important;
+  border-right: 1px solid var(--sc-line) !important;
+}
+
+.nav-group__label {
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--sc-muted) !important;
+}
+
+.nav__link,
+.nav__link:hover,
+.nav__link:focus,
+.nav__link:focus-visible,
+.nav__link-label,
+.nav__link:hover .nav__link-label {
+  text-decoration: none !important;
+}
+
+.nav__link {
+  display: flex !important;
+  align-items: center;
+  padding: 7px 12px !important;
+  margin: 2px 0 !important;
+  border-radius: 9px !important;
+  color: #423128 !important;
+  font-weight: 500;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+html[data-theme='dark'] .nav__link {
+  color: var(--sc-muted) !important;
+}
+
+.nav__link:hover {
+  background: rgba(216, 87, 29, 0.09) !important;
+  color: var(--sc-ink) !important;
+}
+
+.nav__link--active,
+.nav__link[aria-current='page'],
+a.nav__link.active {
+  background: var(--sc-surface) !important;
+  color: var(--sc-accent) !important;
+  font-weight: 600 !important;
+  box-shadow: inset 3px 0 0 var(--sc-accent), 0 1px 3px rgba(34, 23, 18, 0.08) !important;
+}
+
+.nav__link-indicator {
+  display: none !important;
+}
+
+/* Remove harsh underlines on interactive links across admin */
+.template-default a:hover,
+.step-nav a:hover,
+.table a:hover,
+.sc-studio-link:hover {
+  text-decoration: none !important;
+}
+
+.table a {
+  color: var(--sc-ink);
+  font-weight: 500;
+  transition: color 0.14s ease;
+}
+
+.table a:hover {
+  color: var(--sc-accent) !important;
+}
+
+/* Top header chrome */
+.app-header {
+  background: rgba(255, 253, 249, 0.92) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--sc-line) !important;
+}
+
+html[data-theme='dark'] .app-header {
+  background: rgba(22, 16, 13, 0.92) !important;
+}
+
+.doc-controls {
+  background: rgba(255, 253, 249, 0.95) !important;
+  border-bottom: 1px solid var(--sc-line) !important;
+}
+
+html[data-theme='dark'] .doc-controls {
+  background: rgba(22, 16, 13, 0.95) !important;
+}
+
+/* Burnt-orange primary buttons */
+.btn--style-primary {
+  background-color: var(--sc-accent) !important;
+  border-color: var(--sc-accent) !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 1px 2px rgba(216, 87, 29, 0.22);
+  transition: background-color 0.15s ease !important;
+}
+
+.btn--style-primary:hover {
+  background-color: var(--sc-accent-hover) !important;
+  border-color: var(--sc-accent-hover) !important;
+}
+
+.btn--style-secondary {
+  border-radius: 8px !important;
+  border-color: var(--sc-line-strong) !important;
+  background: var(--sc-surface) !important;
+  color: var(--sc-ink) !important;
+}
+
+.btn--style-secondary:hover {
+  background: var(--sc-subtle) !important;
+}
+
+/* Editorial dashboard cards */
+.dashboard .card,
+.collections__card-list .card {
+  background: var(--sc-surface) !important;
+  border: 1px solid var(--sc-line) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 3px rgba(34, 23, 18, 0.04);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.dashboard .card:hover,
+.collections__card-list .card:hover {
+  border-color: var(--sc-line-strong) !important;
+  box-shadow: 0 8px 24px rgba(34, 23, 18, 0.07);
+  transform: translateY(-1px);
+}
+
+.card__title {
+  font-family: var(--sc-sans) !important;
+  font-weight: 600 !important;
+  font-size: 0.95rem !important;
+}
+
+/* Crisp, clearly visible list search bar, Columns & Filters controls */
+.list-controls__wrap {
+  background: var(--sc-sidebar) !important;
+  border: 1px solid var(--sc-line-strong) !important;
+  border-radius: 12px !important;
+  padding: 8px 10px !important;
+  gap: 8px !important;
+  box-shadow: 0 1px 4px rgba(34, 23, 18, 0.05);
+}
+
+.search-filter {
+  background: var(--sc-surface) !important;
+  border: 1px solid var(--sc-line-strong) !important;
+  border-radius: 9px !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search-filter:hover {
+  border-color: #b49f86 !important;
+}
+
+.search-filter:focus-within {
+  border-color: var(--sc-accent) !important;
+  box-shadow: 0 0 0 3px rgba(216, 87, 29, 0.16) !important;
+}
+
+.search-filter__input,
+.list-controls input[type='text'] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--sc-ink) !important;
+}
+
+.search-filter__input::placeholder,
+input::placeholder,
+textarea::placeholder {
+  color: #7b6658 !important;
+  opacity: 1 !important;
+}
+
+.search-filter svg,
+.search-filter__icon {
+  color: #5f4b3e !important;
+  opacity: 0.9 !important;
+}
+
+.list-controls__buttons .pill,
+.list-controls__buttons button {
+  background: var(--sc-surface) !important;
+  border: 1px solid var(--sc-line-strong) !important;
+  color: var(--sc-ink) !important;
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease !important;
+}
+
+.list-controls__buttons .pill:hover,
+.list-controls__buttons button:hover {
+  background: var(--sc-subtle) !important;
+  border-color: var(--sc-accent) !important;
+}
+
+/* Title input — clean serif display field inside normal rounded frame */
+.field-type.text input[name='title'] {
+  font-family: var(--sc-serif) !important;
+  font-size: 1.45rem !important;
+  line-height: 1.3 !important;
+  font-weight: 500 !important;
+}
+
+/* Lexical rich-text editor — unified rounded top toolbar + flush bottom writing canvas */
+.rich-text-lexical .fixed-toolbar {
+  background: var(--sc-sidebar) !important;
+  border: 1px solid var(--sc-line-strong) !important;
+  border-bottom: 1px solid var(--sc-line) !important;
+  border-radius: 12px 12px 0 0 !important;
+  margin: 0 !important;
+}
+
+.rich-text-lexical .editor {
+  background: var(--sc-surface) !important;
+  border: 1px solid var(--sc-line-strong) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(34, 23, 18, 0.04);
+}
+
+.rich-text-lexical .fixed-toolbar + .editor,
+.rich-text-lexical:has(.fixed-toolbar) .editor {
+  border-top: none !important;
+  border-radius: 0 0 12px 12px !important;
+}
+
+.rich-text-lexical .ContentEditable__root {
+  font-family: var(--sc-serif);
+  font-size: 1.06rem;
+  line-height: 1.72;
+  color: var(--sc-ink);
+  min-height: 220px;
+}
+
+/* Table polish */
+.table table {
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.table thead th {
+  background: var(--sc-sidebar);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sc-muted);
+}
+
+
+/* Sidebar footer actions — matches admin primary/secondary button system */
+.nav__controls .nav__log-out {
+  display: none !important;
+}
+
+.sc-nav-footer {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--sc-line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sc-nav-cuboid {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-family: var(--sc-sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.sc-nav-cuboid--store {
+  background: var(--sc-surface);
+  color: var(--sc-ink) !important;
+  border: 1px solid var(--sc-line-strong);
+}
+
+.sc-nav-cuboid--store:hover {
+  background: var(--sc-subtle);
+  border-color: var(--sc-line-strong);
+  color: var(--sc-ink) !important;
+}
+
+.sc-nav-cuboid--logout {
+  background: var(--sc-accent);
+  color: #ffffff !important;
+  border: 1px solid var(--sc-accent);
+  box-shadow: 0 1px 2px rgba(216, 87, 29, 0.22);
+}
+
+.sc-nav-cuboid--logout:hover {
+  background: var(--sc-accent-hover);
+  border-color: var(--sc-accent-hover);
+  color: #ffffff !important;
+}

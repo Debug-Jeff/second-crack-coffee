@@ -1,0 +1,235 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@config '../../../tailwind.config.mjs';
+
+@custom-variant dark (&:is([data-theme='dark'] *));
+@custom-variant sm (@media (width >= theme(--breakpoint-sm)));
+@custom-variant md (@media (width >= theme(--breakpoint-md)));
+@custom-variant lg (@media (width >= theme(--breakpoint-lg)));
+@custom-variant xl (@media (width >= theme(--breakpoint-xl)));
+@custom-variant 2xl (@media (width >= theme(--breakpoint-2xl)));
+
+@layer base {
+  h1,
+  h2 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.02em;
+  }
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: unset;
+    font-size: unset;
+  }
+}
+
+@plugin "@tailwindcss/typography";
+
+@source inline("lg:col-span-4");
+@source inline("lg:col-span-6");
+@source inline("lg:col-span-8");
+@source inline("lg:col-span-12");
+@source inline("border-border");
+@source inline("bg-card");
+@source inline("border-error");
+@source inline("bg-error/30");
+@source inline("border-success");
+@source inline("bg-success/30");
+@source inline("border-warning");
+@source inline("bg-warning/30");
+
+@theme {
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 86rem;
+  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-gloock), Georgia, serif;
+}
+
+@layer utilities {
+  .container {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  @variant sm {
+    .container {
+      max-width: var(--breakpoint-sm);
+    }
+  }
+
+  @variant md {
+    .container {
+      max-width: var(--breakpoint-md);
+      padding-inline: 2rem;
+    }
+  }
+
+  @variant lg {
+    .container {
+      max-width: var(--breakpoint-lg);
+    }
+  }
+
+  @variant xl {
+    .container {
+      max-width: var(--breakpoint-xl);
+    }
+  }
+
+  @variant 2xl {
+    .container {
+      max-width: var(--breakpoint-2xl);
+    }
+  }
+}
+
+:root {
+  /* Disciplined Editorial Roastery Palette — Gallery Alabaster, Pure Obsidian Ink, Restrained Terracotta */
+  --background: #faf9f6;
+  --foreground: #141210;
+  --card: #ffffff;
+  --card-foreground: #141210;
+  --popover: #ffffff;
+  --popover-foreground: #141210;
+  --primary: #141210;
+  --primary-foreground: #faf9f6;
+  --secondary: #f1eee8;
+  --secondary-foreground: #141210;
+  --muted: #f1eee8;
+  --muted-foreground: #6b655e;
+  --accent: #b84a1a;
+  --accent-foreground: #ffffff;
+  --destructive: oklch(57.7% 0.245 27.325deg);
+  --destructive-foreground: #ffffff;
+  --border: #e5e0d8;
+  --input: #d6cfc4;
+  --ring: #141210;
+  --chart-1: #b84a1a;
+  --chart-2: #141210;
+  --chart-3: #6b655e;
+  --chart-4: #d4a359;
+  --chart-5: #3b3530;
+  --radius: 0.75rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #141210;
+  --sidebar-primary: #141210;
+  --sidebar-primary-foreground: #faf9f6;
+  --sidebar-accent: #f1eee8;
+  --sidebar-accent-foreground: #141210;
+  --sidebar-border: #e5e0d8;
+  --sidebar-ring: #141210;
+  --success: oklch(65% 0.12 150deg);
+  --warning: #c8922a;
+  --error: oklch(58% 0.18 25deg);
+}
+
+[data-theme='dark'] {
+  --background: #110f0d;
+  --foreground: #f4f1ec;
+  --card: #191613;
+  --card-foreground: #f4f1ec;
+  --popover: #191613;
+  --popover-foreground: #f4f1ec;
+  --primary: #f4f1ec;
+  --primary-foreground: #110f0d;
+  --secondary: #221e1a;
+  --secondary-foreground: #f4f1ec;
+  --muted: #221e1a;
+  --muted-foreground: #a0988f;
+  --accent: #d46230;
+  --accent-foreground: #ffffff;
+  --destructive: oklch(45% 0.15 25deg);
+  --destructive-foreground: #ffffff;
+  --border: #2b2621;
+  --input: #36302a;
+  --ring: #f4f1ec;
+  --chart-1: #d46230;
+  --chart-2: #f4f1ec;
+  --chart-3: #a0988f;
+  --chart-4: #d4a359;
+  --chart-5: #6b655e;
+  --sidebar: #191613;
+  --sidebar-foreground: #f4f1ec;
+  --sidebar-primary: #f4f1ec;
+  --sidebar-primary-foreground: #110f0d;
+  --sidebar-accent: #221e1a;
+  --sidebar-accent-foreground: #f4f1ec;
+  --sidebar-border: #2b2621;
+  --sidebar-ring: #f4f1ec;
+  --success: oklch(40% 0.11 150deg);
+  --warning: oklch(68% 0.13 80deg);
+  --error: oklch(45% 0.14 25deg);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground min-h-[100vh] flex flex-col;
+  }
+}
+
+html {
+  opacity: 0;
+}
+
+html[data-theme='dark'],
+html[data-theme='light'] {
+  opacity: initial;
+}
+
+a,
+input,
+button {
+  @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-50 dark:focus-visible:ring-neutral-600 dark:focus-visible:ring-offset-neutral-900;
+}
