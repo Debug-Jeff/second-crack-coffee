@@ -22,5 +22,5 @@ Next.js (App Router) · TypeScript · Payload CMS 3 · PostgreSQL (Neon) · Verc
    - `NEXT_PUBLIC_DEMO_MODE=true`
 4. Deploy, open `/admin`, create your first user (or click **Seed Database** in the dashboard widget) to populate the Second Crack coffee catalog immediately.
 
-## License
-MIT License. See [LICENSE](./LICENSE).
+## License & Stack Notes
+MIT License. See [LICENSE](./LICENSE). Built on **Payload CMS 3** (Next.js 16 + PostgreSQL adapter + Vercel Blob storage), with custom storefront design, editorial `/admin` styling, Kenyan specialty coffee catalog seeding, and sandbox checkout flow.

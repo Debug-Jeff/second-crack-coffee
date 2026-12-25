@@ -75,7 +75,7 @@ export async function Footer() {
       <div className="border-t border-border/80 py-6 text-xs">
         <div className="container flex flex-col items-center justify-between gap-2 sm:flex-row">
           <p>
-            &copy; {currentYear} {copyrightName}. Concept storefront by Jeff Mutugi.
+            &copy; {currentYear} {copyrightName}. All rights reserved.
           </p>
           <p className="font-mono text-[11px] uppercase tracking-widest">
             Nairobi, Kenya
